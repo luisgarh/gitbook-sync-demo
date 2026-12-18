@@ -1,0 +1,9 @@
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+redirects:
+  guia-rapida: getting-started/inicio-rapido.md
+  old/install: getting-started/instalacion.md

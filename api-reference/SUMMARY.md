@@ -1,13 +1,9 @@
 # Table of contents
 
-* ```yaml
-  type: builtin:openapi
-  props:
-    models: true
-    downloadLink: true
-  dependencies:
-    spec:
-      ref:
-        kind: openapi
-        spec: gitbook-petstore
-  ```
+* [Introducción a la API](README.md)
+* [Autenticación](autenticacion.md)
+
+## Recursos
+
+* [Proyectos](endpoints/proyectos.md)
+* [Webhooks](endpoints/webhooks.md)

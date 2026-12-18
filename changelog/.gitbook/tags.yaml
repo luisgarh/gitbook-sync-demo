@@ -1,12 +1,9 @@
 - tag: feature
-  label: New feature
-  icon: rocket
-  color: $primary
+  label: Nueva función
+  icon: sparkles
 - tag: improvement
-  label: Improvement
-  icon: wrench-simple
-  color: violet
+  label: Mejora
+  icon: arrow-up-right-dots
 - tag: fix
-  label: Fix
+  label: Corrección
   icon: bug-slash
-  color: red

@@ -1,11 +1,12 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: Nexovial Docs
+  title: NovaCloud Docs
   structure:
     - type: section
       key: section-1
       title: Home
       path: home
+      description: "Página de inicio y visión general del proyecto de ejemplo"
       icon: house
       default: true
       children:
@@ -16,10 +17,12 @@ site:
           default: true
           content:
             directory: ./home
+            language: es
     - type: section
       key: section-2
       title: Documentation
       path: documentation
+      description: "Guías de inicio rápido, bloques de GitBook y flujo Git Sync"
       icon: book-blank
       children:
         - type: space
@@ -29,10 +32,12 @@ site:
           default: true
           content:
             directory: ./documentation
+            language: es
     - type: section
       key: section-3
       title: API Reference
       path: api-reference
+      description: "Referencia de endpoints REST y especificación OpenAPI"
       icon: terminal
       children:
         - type: space
@@ -42,10 +47,12 @@ site:
           default: true
           content:
             directory: ./api-reference
+            language: es
     - type: section
       key: section-4
       title: Changelog
       path: changelog
+      description: "Historial de versiones y novedades del producto"
       icon: clock-rotate-left
       children:
         - type: space
@@ -55,10 +62,12 @@ site:
           default: true
           content:
             directory: ./changelog
+            language: es
     - type: section
       key: section-5
       title: Help Center
       path: help-center
+      description: "Preguntas frecuentes y solución de problemas de sincronización"
       icon: life-ring
       children:
         - type: space
@@ -68,3 +77,4 @@ site:
           default: true
           content:
             directory: ./help-center
+            language: es

@@ -1,27 +1,17 @@
 # Table of contents
 
-* [Welcome](README.md)
+* [Introducción](README.md)
 
-## Getting Started
+## Primeros pasos
 
-* [Getting started](getting-started/getting-started.md)
-* [Quickstart](getting-started/quickstart.md)
-* [Your first project](getting-started/your-first-project.md)
+* [Instalación y requisitos](getting-started/instalacion.md "Instalación")
+* [Inicio rápido](getting-started/inicio-rapido.md)
 
-## Core concepts
+## Guías de GitBook
 
-* [Core concepts](core-concepts/core-concepts.md)
-* [Workspaces and projects](core-concepts/workspaces-and-projects.md)
-* [Permissions](core-concepts/permissions.md)
+* [Catálogo de bloques interactivos](guides/bloques-interactivos.md)
+* [Flujo de trabajo con Git Sync](guides/flujo-git-sync.md)
 
-## Guides
+## Administración
 
-* [Guides](guides/guides.md)
-* [Custom domains](guides/custom-domains.md)
-* [Automations](guides/automations.md)
-
-## Reference
-
-* [Reference](reference/reference.md)
-* [Configuration](reference/configuration.md)
-* [Glossary](reference/glossary.md)
+* [Notas internas (página oculta)](notas-internas.md)

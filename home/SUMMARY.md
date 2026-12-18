@@ -1,3 +1,4 @@
 # Table of contents
 
-* [Developer Platform](README.md)
+* [Inicio](README.md)
+* [Acerca de este proyecto](acerca-del-proyecto.md)

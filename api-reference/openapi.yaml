@@ -1,0 +1,247 @@
+openapi: 3.0.3
+info:
+  title: NovaCloud API
+  version: 1.0.0
+  description: >-
+    Especificación OpenAPI de ejemplo para probar la importación y generación
+    automática de documentación API en GitBook.
+  contact:
+    name: Equipo NovaCloud
+    email: soporte@novacloud.example
+servers:
+  - url: https://api.novacloud.example/v1
+    description: Servidor de pruebas (Sandbox)
+security:
+  - bearerAuth: []
+tags:
+  - name: Salud
+    description: Comprobación del estado del servicio
+  - name: Proyectos
+    description: Gestión de proyectos en NovaCloud
+paths:
+  /health:
+    get:
+      tags:
+        - Salud
+      summary: Comprobar estado de la API
+      description: Devuelve el estado operativo del servicio sin requerir autenticación.
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Servicio operativo
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - version
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  version:
+                    type: string
+                    example: 1.0.0
+  /projects:
+    get:
+      tags:
+        - Proyectos
+      summary: Listar proyectos
+      description: Obtiene una lista paginada de los proyectos de la organización.
+      operationId: listProjects
+      parameters:
+        - name: limit
+          in: query
+          description: Número máximo de proyectos a devolver.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: environment
+          in: query
+          description: Filtrar proyectos por entorno.
+          required: false
+          schema:
+            type: string
+            enum:
+              - sandbox
+              - production
+      responses:
+        "200":
+          description: Lista de proyectos obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                  - total
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Project"
+                  total:
+                    type: integer
+                    example: 1
+        "401":
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - Proyectos
+      summary: Crear un proyecto
+      description: Crea un nuevo proyecto en NovaCloud dentro del entorno especificado.
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectCreate"
+      responses:
+        "201":
+          description: Proyecto creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "400":
+          description: Datos de entrada no válidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /projects/{projectId}:
+    get:
+      tags:
+        - Proyectos
+      summary: Obtener un proyecto por ID
+      description: Devuelve los detalles de un proyecto específico.
+      operationId: getProjectById
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          description: Identificador único del proyecto.
+          schema:
+            type: string
+            example: prj_01J9DEMO882A
+      responses:
+        "200":
+          description: Proyecto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Proyecto no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - Proyectos
+      summary: Eliminar un proyecto
+      description: Elimina de forma permanente un proyecto existente.
+      operationId: deleteProject
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          description: Identificador único del proyecto a eliminar.
+          schema:
+            type: string
+            example: prj_01J9DEMO882A
+      responses:
+        "204":
+          description: Proyecto eliminado correctamente
+        "404":
+          description: Proyecto no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+      description: Token de API enviado en la cabecera Authorization como `Bearer <token>`.
+  schemas:
+    Project:
+      type: object
+      required:
+        - id
+        - name
+        - environment
+        - region
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: prj_01J9DEMO882A
+        name:
+          type: string
+          example: gitbook-sync-demo
+        environment:
+          type: string
+          enum:
+            - sandbox
+            - production
+          example: sandbox
+        region:
+          type: string
+          example: eu-west-1
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-12-01T10:15:00Z"
+    ProjectCreate:
+      type: object
+      required:
+        - name
+        - environment
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 64
+          example: docs-portal
+        environment:
+          type: string
+          enum:
+            - sandbox
+            - production
+          example: sandbox
+        region:
+          type: string
+          default: eu-west-1
+          example: eu-west-1
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          example: unauthorized
+        message:
+          type: string
+          example: El token Bearer proporcionado no es válido o ha expirado.
